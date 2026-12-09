@@ -1,0 +1,41 @@
+{
+  "name": "saucedemo-booker-playwright",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript framework: Sauce Demo UI tests, Restful-Booker API tests, flaky-test fixes and exploratory findings.",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:ui": "playwright test --project=ui-chromium --project=ui-setup",
+    "test:api": "playwright test --project=api",
+    "test:legacy": "playwright test tests/legacy --repeat-each=10 --workers=4",
+    "test:legacy:original": "playwright test --config=playwright.legacy-original.config.ts",
+    "test:exploratory": "playwright test --project=exploratory",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint && npm run format:check",
+    "evidence": "cross-env CAPTURE_EVIDENCE=1 playwright test tests/exploratory/capture-evidence.spec.ts --project=exploratory --workers=1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^20.19.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.0.0",
+    "eslint-plugin-playwright": "^2.12.2",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "zod": "^4.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+test-results
+playwright-report
+.auth
+package-lock.json
+# verbatim copy of the assignment's tests - must stay exactly as provided
+tests/legacy/legacy-original.ts
+docs/evidence
