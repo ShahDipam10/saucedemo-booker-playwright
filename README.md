@@ -18,7 +18,7 @@ legacy tests, and documented exploratory findings with evidence.
 
 | Suite                          | Tests | Result                                                      |
 | ------------------------------ | ----- | ----------------------------------------------------------- |
-| UI (`tests/ui`) + auth setup   | 46    | all pass                                                    |
+| UI (40) + auth setup (3)       | 43    | all pass                                                    |
 | API (`tests/api`)              | 38    | all pass                                                    |
 | Legacy, fixed (`tests/legacy`) | 4     | all pass; **40/40** under `--repeat-each=10 --workers=4`    |
 | Exploratory known defects      | 7     | pass (each is an expected failure, see below)               |
