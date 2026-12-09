@@ -1,0 +1,65 @@
+{
+  "capturedAt": "2026-12-09T17:51:34.581Z",
+  "runs": [
+    {
+      "user": "standard_user",
+      "run": 1,
+      "loginMs": 123,
+      "sortMs": 28
+    },
+    {
+      "user": "standard_user",
+      "run": 2,
+      "loginMs": 66,
+      "sortMs": 14
+    },
+    {
+      "user": "standard_user",
+      "run": 3,
+      "loginMs": 65,
+      "sortMs": 16
+    },
+    {
+      "user": "standard_user",
+      "run": 4,
+      "loginMs": 81,
+      "sortMs": 18
+    },
+    {
+      "user": "standard_user",
+      "run": 5,
+      "loginMs": 76,
+      "sortMs": 15
+    },
+    {
+      "user": "performance_glitch_user",
+      "run": 1,
+      "loginMs": 5123,
+      "sortMs": 5019
+    },
+    {
+      "user": "performance_glitch_user",
+      "run": 2,
+      "loginMs": 5105,
+      "sortMs": 5043
+    },
+    {
+      "user": "performance_glitch_user",
+      "run": 3,
+      "loginMs": 5080,
+      "sortMs": 5020
+    },
+    {
+      "user": "performance_glitch_user",
+      "run": 4,
+      "loginMs": 5117,
+      "sortMs": 5040
+    },
+    {
+      "user": "performance_glitch_user",
+      "run": 5,
+      "loginMs": 5088,
+      "sortMs": 5035
+    }
+  ]
+}
