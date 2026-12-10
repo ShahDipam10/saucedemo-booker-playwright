@@ -18,13 +18,13 @@ legacy tests, and documented exploratory findings with evidence.
 
 | Suite                          | Tests | Result                                                      |
 | ------------------------------ | ----- | ----------------------------------------------------------- |
-| UI (40) + auth setup (3)       | 43    | all pass                                                    |
-| API (`tests/api`)              | 38    | all pass                                                    |
+| UI (38) + auth setup (3)       | 41    | all pass                                                    |
+| API (`tests/api`)              | 34    | all pass                                                    |
 | Legacy, fixed (`tests/legacy`) | 4     | all pass; **40/40** under `--repeat-each=10 --workers=4`    |
 | Exploratory known defects      | 7     | pass (each is an expected failure, see below)               |
-| **Whole suite**                | 95    | **92 passed, 3 skipped (evidence capture, opt-in), ~1 min** |
+| **Whole suite**                | 89    | **86 passed, 3 skipped (evidence capture, opt-in), ~1 min** |
 
-Tags: `@smoke` (22 tests, fast confidence check) is a subset of `@regression` (75 tests). Plus `@defect`,
+Tags: `@smoke` (22 tests, fast confidence check) is a subset of `@regression` (72 tests). Plus `@defect`,
 `@observation`, `@evidence`.
 
 ## Setup
@@ -82,7 +82,7 @@ live in [`src/config/env.ts`](src/config/env.ts), where every value can be overr
   created per worker, not per test, to be gentle on a shared public API.
 - **Isolated, self-cleaning API data.** Every record gets a unique last name (`QA-xxxxxxxx`). The `booking` fixture
   creates a booking and its teardown deletes it even when the test fails; `trackForCleanup` covers records a test
-  creates itself. After a full run I checked the live system and found no leftover records.
+  creates itself. A leak check after a full run found no leftover records.
 - **Invariant tests vs characterization tests.** `booking-negative.spec.ts` asserts invariants ("rejected, nothing
   stored, original unchanged") so it will not break if the API is _improved_. The exact odd status codes are pinned
   separately in `api-observations.spec.ts` and classified as _documented_ or _unexpected_ (see
@@ -136,7 +136,7 @@ each test asserts the _correct_ behaviour and is marked `test.fail()`. It passes
 ("expected to fail but passed") when the bug is fixed. Trade-off: `test.fail()` also passes on an unrelated failure
 (e.g. network), so the steps before the final assertion are kept minimal and the same flows are covered by green
 `standard_user` tests. A subtle lesson recorded in BUG-002: the freeze occurs _inside_ the click, so timing must
-include the click itself - my first version of that check wrongly "passed" for exactly this reason.
+include the click itself - the first version of that check wrongly "passed" for exactly this reason.
 
 ## API observations (bonus)
 
@@ -170,11 +170,8 @@ current. _The workflow has been written but can only be proven by running it on 
 
 ## AI assistance
 
-I used **Claude Code (Anthropic)** as a pairing tool for this assignment. It helped with exploring the two systems,
-drafting the framework, tests and documentation. I specified the approach, reviewed every file, and ran everything
-myself against the live systems; each claim in the bug reports and the legacy analysis was checked against real
-runs (including correcting a few of the assistant's early assumptions, e.g. the shape of the performance defect).
-I can explain every part of the code in the technical interview.
+I used **Claude Code (Anthropic)** to explore both systems and to write the framework, tests and
+documentation. Findings were checked against live runs.
 
 ## Project layout
 
