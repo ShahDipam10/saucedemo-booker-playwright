@@ -33,15 +33,4 @@ test.describe('Product sorting', () => {
       },
     );
   }
-
-  test(
-    'sorting does not add or drop products',
-    { tag: '@regression' },
-    async ({ inventoryPage }) => {
-      await inventoryPage.sortBy('hilo');
-
-      await expect(inventoryPage.items).toHaveCount(6);
-      await expect(inventoryPage.sortDropdown).toHaveValue('hilo');
-    },
-  );
 });

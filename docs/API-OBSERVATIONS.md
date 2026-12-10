@@ -1,8 +1,8 @@
 # Restful-Booker: unexpected behaviour, with evidence
 
 Method: each behaviour was first probed with `curl` against https://restful-booker.herokuapp.com (2026-12-09), compared
-with the official API documentation (`/apidoc/api_data.js`, the data behind the docs page), and then pinned by an
-automated characterization test in `tests/api/api-observations.spec.ts`. All records created while probing
+with the official API documentation (`/apidoc/api_data.js`, the data behind the docs page), and then pinned by automated tests:
+unexpected behaviour in `tests/api/api-observations.spec.ts`, documented codes in the CRUD and health tests. All records created while probing
 were deleted afterwards.
 
 The brief says _"do not assume every unusual response is a defect"_, so each item is classified:

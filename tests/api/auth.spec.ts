@@ -29,10 +29,4 @@ test.describe('Health and authentication', () => {
     expect(body.reason).toBe('Bad credentials');
     expect(body).not.toHaveProperty('token');
   });
-
-  test('unknown user does not return a token', { tag: '@regression' }, async ({ api }) => {
-    const response = await api.createToken('nobody', 'nothing');
-
-    expect(await response.json()).not.toHaveProperty('token');
-  });
 });

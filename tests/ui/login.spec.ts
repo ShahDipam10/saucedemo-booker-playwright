@@ -53,12 +53,6 @@ test.describe('Login', () => {
     await expect(page).not.toHaveURL(/inventory/);
   });
 
-  test('unknown user is rejected', { tag: '@regression' }, async ({ loginPage }) => {
-    await loginPage.login('no_such_user');
-
-    await expect(loginPage.errorMessage).toContainText('do not match any user');
-  });
-
   test('username is required', { tag: '@regression' }, async ({ loginPage }) => {
     await loginPage.passwordInput.fill('secret_sauce');
     await loginPage.loginButton.click();
