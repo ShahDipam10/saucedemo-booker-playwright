@@ -63,7 +63,7 @@ test.describe('Capture evidence', { tag: '@evidence' }, () => {
 
     test('BUG-002 latency measurements', async ({ loginPage, inventoryPage, page }) => {
       const RUNS = 5;
-      const results: Array<Record<string, number>> = [];
+      const results: Array<{ user: string; run: number; loginMs: number; sortMs: number }> = [];
 
       for (const user of [USERS.standard, USERS.performanceGlitch]) {
         for (let run = 1; run <= RUNS; run++) {
@@ -84,7 +84,7 @@ test.describe('Capture evidence', { tag: '@evidence' }, () => {
           });
           const sortMs = Date.now() - sortStart;
 
-          results.push({ user: user as unknown as number, run, loginMs, sortMs });
+          results.push({ user, run, loginMs, sortMs });
         }
       }
 
